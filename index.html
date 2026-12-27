@@ -1,115 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10130f">
-  <title>MBGTASA — San Andreas</title>
+  <meta name="theme-color" content="#090d12">
+  <title>MBGTASA — Добро пожаловать в Сан-Андреас</title>
+  <meta name="description" content="MBGTASA — независимый браузерный игровой проект.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <div class="intro" id="intro">
+    <div class="intro-logo">MB<span>GTASA</span></div>
+    <div class="intro-line"></div>
+    <p>ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</p>
+  </div>
+
   <header class="header">
-    <a class="logo" href="#">
-      <span>MB</span> GTASA
-    </a>
-    <div class="online">
-      <i></i> BROWSER EDITION
-    </div>
+    <a class="logo" href="#">MB<span>GTASA</span></a>
+    <nav>
+      <a href="#home">ГЛАВНАЯ</a>
+      <a href="#about">О ПРОЕКТЕ</a>
+      <a href="#controls">УПРАВЛЕНИЕ</a>
+    </nav>
+    <button class="settings-btn" id="settingsButton">⚙</button>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" id="home">
+      <div class="sky"></div>
+      <div class="sun"></div>
+      <div class="mountains"></div>
+      <div class="buildings"></div>
+      <div class="palm palm-one">♣</div>
+      <div class="palm palm-two">♣</div>
+      <div class="hero-shade"></div>
 
       <div class="hero-content">
-        <div class="eyebrow">
-          THE LEGEND RETURNS
-        </div>
+        <div class="tag"><span></span> НЕЗАВИСИМЫЙ ИГРОВОЙ ПРОЕКТ</div>
 
-        <h1>
-          GRAND THEFT<br>
-          <span>SAN ANDREAS</span>
-        </h1>
+        <p class="welcome">ДОБРО ПОЖАЛОВАТЬ В</p>
 
-        <p class="description">
-          Твой любимый мир. Твои правила.
-          Теперь прямо в браузере.
+        <h1>SAN<br><span>ANDREAS</span></h1>
+
+        <p class="subtitle">
+          Город возможностей. Мир приключений.
+          Твоя история начинается прямо здесь.
         </p>
 
-        <button id="playButton" class="play-button">
-          <span>▶</span> PLAY NOW
+        <button class="play-button" id="playButton">
+          <span>▶</span> ИГРАТЬ
         </button>
 
         <div class="platforms">
           <span>ANDROID</span>
-          <span>•</span>
-          <span>PC</span>
-          <span>•</span>
+          <i></i>
+          <span>COMPUTER</span>
+          <i></i>
           <span>BROWSER</span>
         </div>
       </div>
 
-      <div class="hero-image">
-        <div class="sun"></div>
-        <div class="mountains"></div>
-        <div class="city"></div>
-        <div class="image-caption">
-          LOS SANTOS
-          <small>SAN ANDREAS · 1992</small>
-        </div>
+      <div class="location">
+        <span>📍</span>
+        LOS SANTOS, SAN ANDREAS
       </div>
 
+      <div class="hero-number">01 / 04</div>
     </section>
 
-    <section class="features">
-      <article>
-        <div>🎮</div>
-        <h2>REAL GAME</h2>
-        <p>Игровой мир в браузере.</p>
-      </article>
-
-      <article>
-        <div>📱</div>
-        <h2>MOBILE</h2>
-        <p>Управление для телефона.</p>
-      </article>
-
-      <article>
-        <div>🌐</div>
-        <h2>ONLINE</h2>
-        <p>Запуск без установки приложения.</p>
-      </article>
-    </section>
-
-    <section class="about">
-      <span class="eyebrow">ABOUT PROJECT</span>
-      <h2>WELCOME TO <span>MBGTASA</span></h2>
+    <section class="about" id="about">
+      <div class="section-label">01 — НАШ ПРОЕКТ</div>
+      <h2>МИР БЕЗ <span>ГРАНИЦ</span></h2>
       <p>
-        Независимый браузерный игровой проект.
-        Мы создаём собственный интерфейс и готовим
-        интеграцию игрового движка.
+        MBGTASA — независимый проект, цель которого —
+        создать удобную браузерную игровую платформу
+        для компьютеров и мобильных устройств.
       </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">🌆</div>
+          <h3>ОТКРЫТЫЙ МИР</h3>
+          <p>Исследуй город и открывай новые возможности.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📱</div>
+          <h3>МОБИЛЬНОСТЬ</h3>
+          <p>Удобный интерфейс для сенсорных экранов.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎮</div>
+          <h3>УПРАВЛЕНИЕ</h3>
+          <p>Поддержка клавиатуры и виртуальных кнопок.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="controls-section" id="controls">
+      <div class="section-label">02 — УПРАВЛЕНИЕ</div>
+      <h2>ИГРАЙ КАК <span>УДОБНО</span></h2>
+      <div class="control-grid">
+        <div><b>W A S D</b><span>ДВИЖЕНИЕ</span></div>
+        <div><b>SPACE</b><span>ПРЫЖОК</span></div>
+        <div><b>ESC</b><span>ПАУЗА</span></div>
+        <div><b>TOUCH</b><span>СЕНСОРНОЕ УПРАВЛЕНИЕ</span></div>
+      </div>
+    </section>
+
+    <section class="final-section">
+      <p>ТВОЁ ПРИКЛЮЧЕНИЕ ЖДЁТ</p>
+      <h2>WELCOME TO <span>MBGTASA</span></h2>
+      <button class="play-button" id="playButtonBottom">▶ ИГРАТЬ</button>
     </section>
   </main>
 
   <footer>
-    <strong>MBGTASA</strong>
-    <span>UNOFFICIAL FAN PROJECT</span>
+    <b>MBGTASA</b>
+    <span>НЕОФИЦИАЛЬНЫЙ НЕЗАВИСИМЫЙ ПРОЕКТ</span>
     <span>2026</span>
   </footer>
 
-  <!-- GAME LAUNCH SCREEN -->
-
   <div class="loader" id="loader">
-    <div class="loader-content">
-
-      <div class="loader-logo">
-        MB<span>GTASA</span>
-      </div>
-
-      <p>WELCOME TO SAN ANDREAS</p>
-
-      <h2 id="loadingText">INITIALIZING...</h2>
+    <div class="loader-box">
+      <div class="loader-logo">MB<span>GTASA</span></div>
+      <p class="loader-small">SAN ANDREAS BROWSER EDITION</p>
+      <h2 id="loaderTitle">ПОДГОТОВКА...</h2>
 
       <div class="progress">
         <div id="progressBar"></div>
@@ -117,19 +136,28 @@
 
       <div class="progress-info">
         <span id="percent">0%</span>
-        <span>MBGTASA ENGINE</span>
+        <span>ЗАГРУЗКА</span>
       </div>
 
-      <p class="loader-message" id="loaderMessage">
-        Подготовка...
-      </p>
+      <p id="loaderMessage">Инициализация интерфейса...</p>
 
-      <button id="closeLoader">CANCEL</button>
+      <button id="closeLoader">ОТМЕНА</button>
+    </div>
+  </div>
 
+  <div class="settings-modal" id="settingsModal">
+    <div class="settings-box">
+      <button class="modal-close" id="closeSettings">✕</button>
+      <h2>НАСТРОЙКИ</h2>
+      <p>Настройки интерфейса MBGTASA</p>
+      <label>
+        <input type="checkbox" id="motionToggle" checked>
+        Анимация интерфейса
+      </label>
+      <button class="settings-done" id="settingsDone">ГОТОВО</button>
     </div>
   </div>
 
   <script src="script.js"></script>
-
 </body>
 </html>
