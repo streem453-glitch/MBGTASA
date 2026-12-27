@@ -1,91 +1,34 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d10">
-  <title>MBGTASA — браузерный игровой проект</title>
-  <meta name="description" content="MBGTASA — независимый браузерный игровой проект.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b0b3b">
+<title>MBGTASA — Сан-Андреас в браузере</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-  <header class="header">
-    <a class="logo" href="#home">MBGTASA</a>
-    <nav>
-      <a href="#about">О проекте</a>
-      <a href="#controls">Управление</a>
-    </nav>
-    <button class="btn-ghost" id="settingsButton">Настройки</button>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <h1>San Andreas<br>в браузере</h1>
-        <p>Независимый игровой проект для компьютеров и телефонов.</p>
-        <button class="btn" id="playButton">Играть</button>
-      </div>
-    </section>
-
-    <dl class="facts">
-      <div><dt>Платформы</dt><dd>Android и ПК</dd></div>
-      <div><dt>Запуск</dt><dd>В браузере</dd></div>
-      <div><dt>Статус</dt><dd>Демо интерфейса</dd></div>
-    </dl>
-
-    <section class="block" id="about">
-      <h2>Мир без границ</h2>
-      <p class="lead">Наша цель — удобная браузерная игровая платформа для компьютеров и мобильных устройств.</p>
-      <div class="features">
-        <article><h3>Открытый мир</h3><p>Исследуй город и открывай новые возможности.</p></article>
-        <article><h3>Мобильность</h3><p>Удобный интерфейс для сенсорных экранов.</p></article>
-        <article><h3>Управление</h3><p>Поддержка клавиатуры и виртуальных кнопок.</p></article>
-      </div>
-    </section>
-
-    <section class="block light" id="controls">
-      <h2>Играй как удобно</h2>
-      <ul class="keys">
-        <li><kbd>W A S D</kbd><span>Движение</span></li>
-        <li><kbd>Space</kbd><span>Прыжок</span></li>
-        <li><kbd>Esc</kbd><span>Пауза</span></li>
-        <li><kbd>Touch</kbd><span>Сенсорное управление</span></li>
-      </ul>
-    </section>
-
-    <section class="cta">
-      <h2>Твоё приключение ждёт</h2>
-      <button class="btn" id="playButtonBottom">Играть</button>
-    </section>
-  </main>
-
-  <footer>
-    <b>MBGTASA</b>
-    <span>Неофициальный независимый проект, не связанный с Rockstar Games.</span>
-    <span>© 2026</span>
-  </footer>
-
-  <div class="overlay" id="loader">
-    <div class="dialog">
-      <h2 id="loaderTitle">ПОДГОТОВКА...</h2>
-      <div class="progress"><div id="progressBar"></div></div>
-      <p id="percent">0%</p>
-      <p id="loaderMessage">Инициализация интерфейса...</p>
-      <button class="btn-ghost" id="closeLoader">ОТМЕНА</button>
-    </div>
-  </div>
-
-  <div class="overlay" id="settingsModal">
-    <div class="dialog">
-      <button class="close" id="closeSettings" aria-label="Закрыть">✕</button>
-      <h2>Настройки</h2>
-      <label><input type="checkbox" id="motionToggle" checked> Анимация интерфейса</label>
-      <button class="btn" id="settingsDone">Готово</button>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
+<header><b>MBGTASA</b><button id="settingsButton">Настройки</button></header>
+<main>
+<section class="hero"><svg class="art" viewBox="0 0 600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600"><stop stop-color="#1b0b3b"/><stop offset=".5" stop-color="#8d1f6b"/><stop offset=".85" stop-color="#ff6a3d"/></linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe66b"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient></defs>
+<rect width="600" height="700" fill="url(#sky)"/><circle cx="300" cy="370" r="170" fill="url(#sun)"/><rect x="100" y="360" width="400" height="5" fill="url(#sky)"/><rect x="100" y="390" width="400" height="9" fill="url(#sky)"/><rect x="100" y="422" width="400" height="13" fill="url(#sky)"/><rect x="100" y="458" width="400" height="18" fill="url(#sky)"/>
+<g fill="#12061f"><path d="M0 600V500h40v-40h35v60h50v-90h30v-30h20v120h45v-60h50v40h40v-130h45v130h35v-80h55v60h40v-110h35v140h40v-50h40v150Z"/><rect y="590" width="600" height="110"/><g transform="translate(90 300) scale(1)"><path d="M-6 0Q18 165.0 -4 330L14 330Q34 165.0 7 0Z"/><path d="M0 0Q-66.0 -60 -110 25Q-55.0 -10 0 12Z"/><path d="M0 0Q-51.0 -105 -85 -20Q-42.5 -55 0 12Z"/><path d="M0 0Q-15.0 -130 -25 -45Q-12.5 -80 0 12Z"/><path d="M0 0Q27.0 -125 45 -40Q22.5 -75 0 12Z"/><path d="M0 0Q60.0 -90 100 -5Q50.0 -40 0 12Z"/><path d="M0 0Q69.0 -35 115 50Q57.5 15 0 12Z"/></g><g transform="translate(530 360) scale(0.85)"><path d="M-6 0Q18 130.0 -4 260L14 260Q34 130.0 7 0Z"/><path d="M0 0Q-66.0 -60 -110 25Q-55.0 -10 0 12Z"/><path d="M0 0Q-51.0 -105 -85 -20Q-42.5 -55 0 12Z"/><path d="M0 0Q-15.0 -130 -25 -45Q-12.5 -80 0 12Z"/><path d="M0 0Q27.0 -125 45 -40Q22.5 -75 0 12Z"/><path d="M0 0Q60.0 -90 100 -5Q50.0 -40 0 12Z"/><path d="M0 0Q69.0 -35 115 50Q57.5 15 0 12Z"/></g><g transform="translate(465 450) scale(0.55)"><path d="M-6 0Q18 85.0 -4 170L14 170Q34 85.0 7 0Z"/><path d="M0 0Q-66.0 -60 -110 25Q-55.0 -10 0 12Z"/><path d="M0 0Q-51.0 -105 -85 -20Q-42.5 -55 0 12Z"/><path d="M0 0Q-15.0 -130 -25 -45Q-12.5 -80 0 12Z"/><path d="M0 0Q27.0 -125 45 -40Q22.5 -75 0 12Z"/><path d="M0 0Q60.0 -90 100 -5Q50.0 -40 0 12Z"/><path d="M0 0Q69.0 -35 115 50Q57.5 15 0 12Z"/></g></g></svg>
+<div class="title"><h1>SAN<br>ANDREAS</h1><p>Браузерная версия. Телефон и компьютер.</p><button class="play" id="playButton">ИГРАТЬ</button></div>
+</section>
+<section class="tiles">
+<article class="t1"><h2>Открытый мир</h2><p>Исследуй город и открывай новые возможности.</p></article>
+<article class="t2"><h2>В кармане</h2><p>Удобный интерфейс для сенсорных экранов.</p></article>
+<article class="t3"><h2>Как удобно</h2><p>Клавиатура и виртуальные кнопки.</p></article>
+</section>
+<section class="controls"><h2>Управление</h2>
+<ul><li><b>WASD</b>Движение</li><li><b>SPACE</b>Прыжок</li><li><b>ESC</b>Пауза</li><li><b>TOUCH</b>Сенсор</li></ul></section>
+<section class="cta"><h2>Твоё приключение ждёт</h2><button class="play" id="playButtonBottom">ИГРАТЬ</button></section>
+</main>
+<footer>MBGTASA, 2026.</footer>
+<div class="overlay" id="loader"><div class="dialog"><h2 id="loaderTitle">ПОДГОТОВКА...</h2><div class="progress"><div id="progressBar"></div></div><p id="percent">0%</p><p id="loaderMessage"></p><button id="closeLoader">ОТМЕНА</button></div></div>
+<div class="overlay" id="settingsModal"><div class="dialog"><button id="closeSettings" aria-label="Закрыть">✕</button><h2>Настройки</h2><label><input type="checkbox" id="motionToggle" checked> Анимация интерфейса</label><button id="settingsDone">Готово</button></div></div>
+<script src="script.js"></script>
 </body>
 </html>
