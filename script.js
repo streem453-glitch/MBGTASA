@@ -1,83 +1,122 @@
 
-const playButton = document.getElementById("playButton");
+const playButtons = [
+  document.getElementById("playButton"),
+  document.getElementById("playButtonBottom")
+];
+
 const loader = document.getElementById("loader");
 const progressBar = document.getElementById("progressBar");
 const percent = document.getElementById("percent");
-const loadingText = document.getElementById("loadingText");
+const loaderTitle = document.getElementById("loaderTitle");
 const loaderMessage = document.getElementById("loaderMessage");
 const closeLoader = document.getElementById("closeLoader");
 
-let loadingInterval = null;
-let loadingProgress = 0;
+const settingsButton = document.getElementById("settingsButton");
+const settingsModal = document.getElementById("settingsModal");
+const closeSettings = document.getElementById("closeSettings");
+const settingsDone = document.getElementById("settingsDone");
+const motionToggle = document.getElementById("motionToggle");
 
-const loadingSteps = [
+let timer = null;
+let progress = 0;
+
+const messages = [
   "Подготовка игрового интерфейса...",
   "Проверка браузера...",
   "Подготовка графики...",
-  "Инициализация MBGTASA...",
-  "Почти готово..."
+  "Инициализация системы...",
+  "Проверка игровых компонентов..."
 ];
 
-playButton.addEventListener("click", startGame);
-
 function startGame() {
-  loader.classList.add("active");
+  clearInterval(timer);
 
-  loadingProgress = 0;
+  loader.classList.add("active");
+  progress = 0;
 
   progressBar.style.width = "0%";
   percent.textContent = "0%";
+  loaderTitle.textContent = "ПОДГОТОВКА...";
+  loaderMessage.textContent = messages[0];
+  closeLoader.textContent = "ОТМЕНА";
 
-  loadingText.textContent = "INITIALIZING...";
-  loaderMessage.textContent = loadingSteps[0];
+  timer = setInterval(() => {
+    progress += Math.floor(Math.random() * 5) + 2;
 
-  clearInterval(loadingInterval);
+    if (progress >= 100) progress = 100;
 
-  loadingInterval = setInterval(() => {
-    loadingProgress += Math.floor(Math.random() * 5) + 2;
+    progressBar.style.width = progress + "%";
+    percent.textContent = progress + "%";
 
-    if (loadingProgress >= 100) {
-      loadingProgress = 100;
-    }
-
-    progressBar.style.width = loadingProgress + "%";
-    percent.textContent = loadingProgress + "%";
-
-    if (loadingProgress < 20) {
-      loadingText.textContent = "INITIALIZING...";
-      loaderMessage.textContent = loadingSteps[0];
-    } else if (loadingProgress < 40) {
-      loadingText.textContent = "CHECKING SYSTEM...";
-      loaderMessage.textContent = loadingSteps[1];
-    } else if (loadingProgress < 60) {
-      loadingText.textContent = "LOADING GRAPHICS...";
-      loaderMessage.textContent = loadingSteps[2];
-    } else if (loadingProgress < 85) {
-      loadingText.textContent = "STARTING ENGINE...";
-      loaderMessage.textContent = loadingSteps[3];
+    if (progress < 20) {
+      loaderTitle.textContent = "ПОДГОТОВКА...";
+      loaderMessage.textContent = messages[0];
+    } else if (progress < 40) {
+      loaderTitle.textContent = "ПРОВЕРКА БРАУЗЕРА...";
+      loaderMessage.textContent = messages[1];
+    } else if (progress < 60) {
+      loaderTitle.textContent = "ГРАФИКА...";
+      loaderMessage.textContent = messages[2];
+    } else if (progress < 85) {
+      loaderTitle.textContent = "ИНИЦИАЛИЗАЦИЯ...";
+      loaderMessage.textContent = messages[3];
     } else {
-      loadingText.textContent = "ALMOST READY...";
-      loaderMessage.textContent = loadingSteps[4];
+      loaderTitle.textContent = "ПОЧТИ ГОТОВО...";
+      loaderMessage.textContent = messages[4];
     }
 
-    if (loadingProgress >= 100) {
-      clearInterval(loadingInterval);
+    if (progress === 100) {
+      clearInterval(timer);
 
-      loadingText.textContent = "WELCOME TO MBGTASA";
+      loaderTitle.textContent = "MBGTASA READY";
 
       loaderMessage.textContent =
-        "Демонстрация готова. Игровой движок ещё не подключён.";
+        "Демонстрация завершена. Настоящий игровой движок пока не подключён.";
 
-      closeLoader.textContent = "BACK TO WEBSITE";
+      closeLoader.textContent = "ВЕРНУТЬСЯ НА САЙТ";
     }
-
-  }, 180);
+  }, 160);
 }
 
+playButtons.forEach(button => {
+  if (button) {
+    button.addEventListener("click", startGame);
+  }
+});
+
 closeLoader.addEventListener("click", () => {
-  clearInterval(loadingInterval);
-
+  clearInterval(timer);
   loader.classList.remove("active");
+});
 
-  closeLoader.textContent = "CANCEL";
+settingsButton.addEventListener("click", () => {
+  settingsModal.classList.add("active");
+});
+
+function hideSettings() {
+  settingsModal.classList.remove("active");
+}
+
+closeSettings.addEventListener("click", hideSettings);
+settingsDone.addEventListener("click", hideSettings);
+
+settingsModal.addEventListener("click", event => {
+  if (event.target === settingsModal) {
+    hideSettings();
+  }
+});
+
+motionToggle.addEventListener("change", () => {
+  document.body.classList.toggle(
+    "no-motion",
+    !motionToggle.checked
+  );
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    clearInterval(timer);
+    loader.classList.remove("active");
+    hideSettings();
+  }
 });
