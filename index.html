@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10130f">
+  <title>MBGTASA — San Andreas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="#">
+      <span>MB</span> GTASA
+    </a>
+    <div class="online">
+      <i></i> BROWSER EDITION
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+
+      <div class="hero-content">
+        <div class="eyebrow">
+          THE LEGEND RETURNS
+        </div>
+
+        <h1>
+          GRAND THEFT<br>
+          <span>SAN ANDREAS</span>
+        </h1>
+
+        <p class="description">
+          Твой любимый мир. Твои правила.
+          Теперь прямо в браузере.
+        </p>
+
+        <button id="playButton" class="play-button">
+          <span>▶</span> PLAY NOW
+        </button>
+
+        <div class="platforms">
+          <span>ANDROID</span>
+          <span>•</span>
+          <span>PC</span>
+          <span>•</span>
+          <span>BROWSER</span>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="sun"></div>
+        <div class="mountains"></div>
+        <div class="city"></div>
+        <div class="image-caption">
+          LOS SANTOS
+          <small>SAN ANDREAS · 1992</small>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="features">
+      <article>
+        <div>🎮</div>
+        <h2>REAL GAME</h2>
+        <p>Игровой мир в браузере.</p>
+      </article>
+
+      <article>
+        <div>📱</div>
+        <h2>MOBILE</h2>
+        <p>Управление для телефона.</p>
+      </article>
+
+      <article>
+        <div>🌐</div>
+        <h2>ONLINE</h2>
+        <p>Запуск без установки приложения.</p>
+      </article>
+    </section>
+
+    <section class="about">
+      <span class="eyebrow">ABOUT PROJECT</span>
+      <h2>WELCOME TO <span>MBGTASA</span></h2>
+      <p>
+        Независимый браузерный игровой проект.
+        Мы создаём собственный интерфейс и готовим
+        интеграцию игрового движка.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>MBGTASA</strong>
+    <span>UNOFFICIAL FAN PROJECT</span>
+    <span>2026</span>
+  </footer>
+
+  <!-- GAME LAUNCH SCREEN -->
+
+  <div class="loader" id="loader">
+    <div class="loader-content">
+
+      <div class="loader-logo">
+        MB<span>GTASA</span>
+      </div>
+
+      <p>WELCOME TO SAN ANDREAS</p>
+
+      <h2 id="loadingText">INITIALIZING...</h2>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <div class="progress-info">
+        <span id="percent">0%</span>
+        <span>MBGTASA ENGINE</span>
+      </div>
+
+      <p class="loader-message" id="loaderMessage">
+        Подготовка...
+      </p>
+
+      <button id="closeLoader">CANCEL</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
